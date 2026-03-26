@@ -1,6 +1,7 @@
 FROM postgres:16
 
 LABEL org.opencontainers.image.description="Docs: use the GitHub branch switcher to select your tag for the matching README."
+LABEL org.opencontainers.image.source="https://github.com/TheBitBanger/kethuroth"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \

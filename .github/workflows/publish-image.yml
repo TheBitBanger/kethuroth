@@ -71,5 +71,5 @@ jobs:
           sbom: true
           tags: ${{ steps.resolve.outputs.image_tags }}
           labels: |
-            org.opencontainers.image.source=${{ github.repositoryUrl }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
