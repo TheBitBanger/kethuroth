@@ -1,0 +1,24 @@
+name: kethuroth
+services:
+  db:
+    image: postgres:16
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backup:
+    build:
+      context: .
+      dockerfile: docker/backup/Dockerfile
+    image: kethuroth:dev
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      - db
+    user: "${BACKUP_UID:-1000}:${BACKUP_GID:-1000}"
+    volumes:
+      - ./backups:/backups
+
+volumes:
+  pgdata:
